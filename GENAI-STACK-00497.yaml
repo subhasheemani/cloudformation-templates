@@ -1,0 +1,15 @@
+AWSTemplateFormatVersion: '2010-09-09'
+Description: Creates an SNS topic named test-sns in the PROD environment (eu-central-1)
+Resources:
+  testsns:
+    Type: AWS::SNS::Topic
+    Properties:
+      TopicName: test-sns
+      DisplayName: test-sns
+Outputs:
+  testsnsArn:
+    Description: ARN of the SNS topic test-sns
+    Value: !Ref testsns
+  testsnsName:
+    Description: Name of the SNS topic test-sns
+    Value: !GetAtt testsns.TopicName
